@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Karmic Canteen — Choose Meal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-sky-800 text-slate-100">
+  <div class="max-w-4xl mx-auto p-6">
+    <h1 class="text-2xl font-bold mb-4">Choose Your Meal</h1>
+    <p class="text-slate-300 mb-6">Select the meals you want for tomorrow.</p>
+
+    <div id="mealList" class="grid md:grid-cols-3 gap-4"></div>
+
+    <div class="mt-6 flex justify-between items-center">
+      <button id="backBtn" class="px-4 py-2 rounded bg-white/10 hover:bg-white/20">Back</button>
+      <button id="confirmBtn" class="px-4 py-2 rounded bg-emerald-500 text-white">Confirm Meals</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE = { MENU: 'ks_menu_v1', SELECTIONS: 'ks_selections_v1' };
+    function load(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch(e){return fallback;} }
+    function save(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+
+    const menu = load(STORAGE.MENU, []);
+    const mealList = document.getElementById('mealList');
+    const nextDay = new Date(); nextDay.setDate(nextDay.getDate()+1);
+    const nextDayIso = nextDay.toISOString().slice(0,10);
+
+    menu.forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'p-4 bg-white/10 rounded-lg';
+      div.innerHTML = `
+        <h3 class="font-semibold text-lg">${m.meal} — ${m.name}</h3>
+        <p class="text-sm text-slate-300">${m.desc}</p>
+        <label class="flex items-center gap-2 mt-2">
+          <input type="checkbox" class="mealCheckbox" data-id="${m.id}">
+          <span class="text-sm">Select this</span>
+        </label>
+      `;
+      mealList.appendChild(div);
+    });
+
+    document.getElementById('confirmBtn').onclick = ()=>{
+      const selections = load(STORAGE.SELECTIONS, {});
+      const chosen = {};
+      document.querySelectorAll('.mealCheckbox').forEach(cb=>{
+        chosen[cb.dataset.id] = cb.checked;
+      });
+      selections['alice'] = { date: nextDayIso, choices: chosen, when: new Date().toISOString() };
+      save(STORAGE.SELECTIONS, selections);
+      alert('Meals confirmed successfully!');
+    };
+
+    document.getElementById('backBtn').onclick = ()=> window.location.href = 'index.html';
+  </script>
+</body>
+</html>

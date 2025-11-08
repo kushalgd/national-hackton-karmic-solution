@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Karmic Canteen — Menu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: #0f1724;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+    }
+    .muted { color: #9aa6b2; }
+  </style>
+</head>
+<body class="p-6">
+
+  <h1 class="text-3xl font-bold mb-4">Select Your Meals 🍛</h1>
+
+  <div id="auth">
+    <input id="empId" placeholder="Employee ID" class="p-2 rounded text-black" />
+    <input id="empPass" placeholder="Password" type="password" class="p-2 rounded text-black" />
+    <button id="loginBtn" class="bg-blue-600 px-4 py-2 rounded mt-2">Login</button>
+  </div>
+
+  <div id="userCard" class="hidden mt-4">
+    <h3>Welcome, <span id="userName"></span> (<span id="userId"></span>)</h3>
+    <button id="logout" class="bg-red-500 px-3 py-1 mt-2 rounded">Logout</button>
+  </div>
+
+  <p class="mt-4">Status: <span id="statusLock"></span></p>
+  <p>Cutoff Time: <span id="cutoffTime"></span></p>
+  <p>Current Time: <span id="clock"></span></p>
+
+  <div id="menuGrid" class="grid gap-4 mt-6"></div>
+
+  <div class="mt-6 flex gap-4">
+    <button id="confirmBtn" class="bg-green-600 px-4 py-2 rounded">Confirm</button>
+    <button id="cancelBtn" class="bg-gray-600 px-4 py-2 rounded">Cancel</button>
+  </div>
+
+  <div id="report" class="hidden mt-6">
+    <h3 class="font-semibold text-xl">Consolidated Report</h3>
+    <div id="reportContent" class="mt-2"></div>
+  </div>
+
+  <!-- Your full JavaScript code -->
+  <script>
+    // (Paste your entire script here — the one you included in your message)
+  </script>
+
+</body>
+</html>

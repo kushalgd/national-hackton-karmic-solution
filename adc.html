@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Karmic Canteen — Login</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9aa6b2;--accent:#6ee7b7}
+    body{background:linear-gradient(180deg,#071020 0%,#0f1724 100%);font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+  </style>
+</head>
+<body class="min-h-screen p-6 text-slate-100 flex items-center justify-center">
+
+  <div class="card p-6 rounded-2xl w-[350px]">
+      <div class="flex items-center gap-4 mb-4">
+        <img src="https://r2.erweima.ai/imgcompressed/compressed_650029fb75843aa4d108648c1508c270.webp" alt="canteen" class="w-16 h-16 rounded-lg object-cover"/>
+        <div>
+          <p style="font-weight: bold;font-size: 20px;color: #00f6ff;text-shadow: 0 0 6px #00f6ff, 0 0 12px #0077ff88;font-family: 'Orbitron', sans-serif;">KARMIC CANTEEN</p>
+        </div>
+      </div>
+
+      <label class="text-sm muted">Employee ID</label>
+      <input id="empId" class="w-full mt-2 p-2 rounded-md bg-slate-900 border border-slate-800" placeholder="e.g. E1024" />
+      <label class="text-sm muted mt-3 block">Password</label>
+      <input id="empPass" type="password" class="w-full mt-2 p-2 rounded-md bg-slate-900 border border-slate-800" placeholder="demo" />
+      <button id="loginBtn" class="mt-4 w-full py-2 rounded-lg bg-gradient-to-r from-green-400 to-teal-400 text-black font-semibold">Sign in</button>
+      <p class="muted text-xs mt-3">Use any demo ID (E1000–E1010) and password "demo" for preview.</p>
+  </div>
+
+  <script>
+    document.getElementById('loginBtn').addEventListener('click',()=>{
+      const id = empId.value.trim().toUpperCase()
+      const pass = empPass.value
+      if(pass==="demo"){
+        localStorage.setItem("userID",id)
+        window.location.href="menu.html"
+      }
+      else alert("wrong password (demo)")
+    })
+  </script>
+
+</body>
+</html>
